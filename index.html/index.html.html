@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante La Prada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #2C1810;
+            line-height: 1.6;
+            background-color: #FFFAF5;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Portada */
+        .portada {
+            height: 100vh;
+            background: url("index/Portada.png") center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #FFFFFF;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(44, 24, 16, 0.6), rgba(139, 69, 19, 0.4));
+        }
+
+        .contenido-portada {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #5D2906;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ecece7;
+            font-size: 3rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            border: 4px solid #FFD700;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .portada h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .portada p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #F8E9D2;
+        }
+
+        /* Navegación */
+        .navegacion {
+            background: linear-gradient(90deg, #5D2906, #8B4513, #5D2906);
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .navegacion a {
+            color: #F8E9D2;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .navegacion a:hover {
+            color: #FFD700;
+            transform: scale(1.1);
+        }
+
+        /* Sección Menú */
+        .seccion-menu {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .seccion-menu h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            color: #8B4513;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #FFD700;
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
+
+        .categorias {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .btn-categoria {
+            background: #FFFFFF;
+            border: 2px solid #8B4513;
+            color: #8B4513;
+            padding: 10px 25px;
+            margin: 5px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-categoria.activo, .btn-categoria:hover {
+            background: #8B4513;
+            color: #FFD700;
+            border-color: #FFD700;
+        }
+
+        .contenedor-platos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .plato {
+            background: #FFFFFF;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.15);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #F0E0C8;
+        }
+
+        .plato:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(139, 69, 19, 0.25);
+        }
+
+        /* 📸 Espacio para cambiar la imagen fácilmente */
+        .plato img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 3px solid #DAA520;
+            background: #F8E9D2;
+        }
+
+        .plato h3 {
+            font-size: 1.4rem;
+            margin: 15px 0 5px;
+            color: #5D2906;
+            padding: 0 10px;
+        }
+
+        .precio {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #DAA520;
+            margin-bottom: 15px;
+        }
+
+        /* 🛒 Botón de Comprar */
+        .btn-comprar {
+            background: linear-gradient(135deg, #DAA520, #B8860B);
+            color: #FFFFFF;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(218, 165, 32, 0.3);
+        }
+
+        .btn-comprar:hover {
+            background: linear-gradient(135deg, #B8860B, #8B6508);
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(218, 165, 32, 0.5);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 24, 16, 0.8);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contenido-modal {
+            background: #FFFAF5;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            border: 3px solid #DAA520;
+            box-shadow: 0 0 30px rgba(218, 165, 32, 0.3);
+        }
+
+        .cerrar {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #8B4513;
+            transition: color 0.3s ease;
+        }
+
+        .cerrar:hover {
+            color: #FF0000;
+        }
+
+        .contenido-modal h3 {
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #FFD700;
+            padding-bottom: 10px;
+        }
+
+        .contenido-modal p {
+            margin: 15px 0;
+            font-size: 1.1rem;
+            color: #2C1810;
+        }
+
+        .contenido-modal strong {
+            color: #A0522D;
+        }
+
+        .btn-whatsapp-modal {
+            display: inline-block;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp-modal:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Comentarios */
+        .seccion-comentarios {
+            background: linear-gradient(180deg, #F8E9D2, #FFFAF5);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .seccion-comentarios h2 {
+            font-size: 2.8rem;
+            color: #8B4513;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #FFD700;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .contenedor-comentarios {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .comentario {
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.1);
+            border-left: 5px solid #DAA520;
+        }
+
+        .comentario p {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #5D2906;
+        }
+
+        .comentario h4 {
+            color: #8B4513;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .comentario span {
+            color: #FFD700;
+            font-size: 1.3rem;
+        }
+
+        /* Contacto */
+        .seccion-contacto {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .seccion-contacto h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            color: #8B4513;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #FFD700;
+            display: inline-block;
+            padding-bottom: 10px;
+            width: 100%;
+        }
+
+        .info-contacto {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .info-contacto h3 {
+            color: #5D2906;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #DAA520;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .info-contacto p {
+            color: #2C1810;
+        }
+
+        .redes a {
+            display: block;
+            color: #8B4513;
+            text-decoration: none;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .redes a:hover {
+            color: #FFD700;
+            transform: translateX(5px);
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Pie de página */
+        footer {
+            background: linear-gradient(90deg, #5D2906, #2C1810, #5D2906);
+            color: #F8E9D2;
+            text-align: center;
+            padding: 25px;
+            border-top: 3px solid #FFD700;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .portada h1 {
+                font-size: 2.5rem;
+            }
+            .navegacion a {
+                margin: 0 10px;
+                font-size: 0.9rem;
+            }
+            .logo {
+                width: 150px;
+                height: 150px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Portada -->
+    <header class="portada">
+        <div class="overlay"></div>
+        <div class="contenido-portada">
+            <!-- 📸 PON TU IMAGEN DEL LOGO AQUÍ -->
+<img src="index/Logo.jpeg" alt="Logo Restaurante La Prada" class="logo">
+            
+            <p>Alta cocina y excelencia en cada detalle</p>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="navegacion">
+        <a href="#menu">Menú</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#comentarios">Comentarios</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <!-- Menú -->
+    <section id="menu" class="seccion-menu">
+        <h2>Nuestro Menú</h2>
+        <div class="categorias">
+            <button class="btn-categoria activo" data-categoria="todos">Todos</button>
+            <button class="btn-categoria" data-categoria="bebidas">Bebidas</button>
+            <button class="btn-categoria" data-categoria="comida">Comida</button>
+            <button class="btn-categoria" data-categoria="postres">Postres</button>
+        </div>
+
+        <div class="contenedor-platos">
+            <!-- BEBIDAS -->
+            <div class="plato" data-categoria="bebidas">
+                <!-- 📸 CAMBIA ESTA FOTO: Solo reemplaza el enlace dentro de src="" -->
+                <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Cóctel de Frutas Exóticas">
+                <h3>Cóctel de Frutas Exóticas</h3>
+                <p class="precio">Q 110.00</p>
+                <button class="btn-comprar" 
+                    nombre="Cóctel de Frutas Exóticas"
+                    ingredientes="Frutas tropicales seleccionadas, jugos naturales, hielo cristalino"
+                    acompañamiento="Decorado con flores comestibles y fruta fresca">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="bebidas">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Café Gourmet Especial">
+                <h3>Café Gourmet Especial</h3>
+                <p class="precio">Q 105.00</p>
+                <button class="btn-comprar" 
+                    nombre="Café Gourmet Especial"
+                    ingredientes="Café de especialidad de fincas guatemaltecas, agua purificada"
+                    acompañamiento="Leche de almendra, crema artesanal o miel de abeja">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="bebidas">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/mojito.jpg" alt="Mojito de Champagne">
+                <h3>Mojito de Champagne</h3>
+                <p class="precio">Q 80.00</p>
+                <button class="btn-comprar" 
+                    nombre="Mojito de Champagne"
+                    ingredientes="champagne o cava bien frío, azucar y zumo de lima."
+                    acompañamiento="Hojas de menta.">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="bebidas">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/martini.jpg
+                " alt="Martini">
+                <h3>Martini</h3>
+                <p class="precio">Q 90.00</p>
+                <button class="btn-comprar" 
+                    nombre="Martini"
+                    ingredientes="Mezcla clásica de ginebra y vermut seco."
+                    acompañamiento="adornada con aceituna o twist de limón, símbolo de elegancia atemporal.">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="bebidas">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Limonada Premium con Hierbas">
+                <h3>Limonada Premium con Hierbas</h3>
+                <p class="precio">Q 100.00</p>
+                <button class="btn-comprar" 
+                    nombre="Limonada Premium con Hierbas"
+                    ingredientes="Limones orgánicos, hierbas aromáticas, agua mineral natural"
+                    acompañamiento="Endulzante de caña orgánica o néctar de agave">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="bebidas">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Té de Selección Internacional">
+                <h3>Té de Selección Internacional</h3>
+                <p class="precio">Q 100.00</p>
+                <button class="btn-comprar" 
+                    nombre="Té de Selección Internacional"
+                    ingredientes="Hojas de té importadas, agua filtrada, infusión lenta"
+                    acompañamiento="Miel de lavanda o rodajas de cítricos">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="bebidas">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Batido de Frutos Secos">
+                <h3>Batido de Frutos Secos</h3>
+                <p class="precio">Q 115.00</p>
+                <button class="btn-comprar" 
+                    nombre="Batido de Frutos Secos y Vainilla"
+                    ingredientes="Leche fresca, helado artesanal, nueces, vainilla natural"
+                    acompañamiento="Crema batida y almendras tostadas">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="bebidas">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/Horchatapremium.webp" alt="Horchata Premium">
+                <h3>Horchata Tradicional Premium</h3>
+                <p class="precio">Q 100.00</p>
+                <button class="btn-comprar" 
+                    nombre="Agua de Horchata Tradicional Premium"
+                    ingredientes="Arroz seleccionado, canela de Ceilán, leche entera, vainilla"
+                    acompañamiento="Hielo artesanal y canela en polvo">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="bebidas">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Vino Reserva">
+                <h3>Vino de la Casa Reserva</h3>
+                <p class="precio">Q 150.00</p>
+                <button class="btn-comprar" 
+                    nombre="Vino de la Casa Reserva"
+                    ingredientes="Uvas de viñedos reconocidos, fermentación controlada, crianza en barrica"
+                    acompañamiento="Copas de cristal y selección de quesos">
+                    🛒 Comprar
+                </button>
+            </div>
+
+            <!-- COMIDA -->
+            <div class="plato" data-categoria="comida">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/pepian.webp" alt="Pepián de la Casa">
+                <h3>Pepián de la Casa</h3>
+                <p class="precio">Q 135.00</p>
+                <button class="btn-comprar" 
+                    nombre="Pepián de la Casa"
+                    ingredientes="Cortes selectos de cerdo y pollo, semillas de calabaza, chiles especiales, tomate"
+                    acompañamiento="Arroz de grano corto, tamales gourmet y tortillas artesanales">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="comida">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/coban.png" alt="Kak'ik de Cobán">
+                <h3>Kak'ik de Cobán Especial</h3>
+                <p class="precio">Q 145.00</p>
+                <button class="btn-comprar" 
+                    nombre="Kak'ik de Cobán Especial"
+                    ingredientes="Pavo de granja, chile pimiento auténtico, hierbas silvestres, especias"
+                    acompañamiento="Arroz aromático, plátanos caramelizados y tortillas de maíz nativo">
+                    🛒 Comprar
+                </button>
+             </div>
+            <div class="plato" data-categoria="comida">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/coq au vin.avif" alt="coq au vin clásico francés">
+                <h3>coq au vin clásico francés</h3>
+                <p class="precio">Q 125.00</p>
+                <button class="btn-comprar" 
+                    nombre="Coq au vin clásico francés"
+                    ingredientes="Pollo entero,aceite de oliva, cebolla,ajo,harina y caldo de pollo."
+                    acompañamiento="pollo tierno, vino tinto y hierbas aromáticas.">
+                    🛒 Comprar
+            </div>
+            <div class="plato" data-categoria="comida">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/carne asada.png" alt="Carne Asada Premium">
+                <h3>Carne Asada de Corte Premium</h3>
+                <p class="precio">Q 180.00</p>
+                <button class="btn-comprar" 
+                    nombre="Carne Asada de Corte Premium"
+                    ingredientes="Filete de res seleccionado, sal de mar, pimienta negra, ajo confitado"
+                    acompañamiento="Guacamole fresco, frijoles refritos con queso, arroz y ensalada gourmet">
+                    🛒 Comprar
+                </button>
+             </div>
+            <div class="plato" data-categoria="comida">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/Gourmet.avif" alt="Gourmet Premium">
+                <h3>Gourmet Premium</h3>
+                <p class="precio">Q 180.00</p>
+                <button class="btn-comprar" 
+                    nombre="Gourmet Premium"
+                    ingredientes="Carne fresca y tomate cherry."
+                    acompañamiento="Una copa de vido blanco.">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="comida">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                 <img src="index/PescadoFresco.webp" alt="Pescado Fresco a la Parrilla">
+                <h3>Pescado Fresco a la Parrilla</h3>
+                <p class="precio">Q 160.00</p>
+                <button class="btn-comprar"
+                    nombre="Pescado Fresco a la Parrilla"
+                    ingredientes="Pescado de captura diaria, hierbas finas, limón, aceite de oliva virgen"
+                    acompañamiento="Arroz con mariscos, vegetales asados y ensalada de la costa">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="comida">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                 <img src="index/sushi.png" alt="Sushi Saito">
+                <h3>Pescado Fresco a la Parrilla</h3>
+                <p class="precio">Q 180.00</p>
+                <button class="btn-comprar"
+                    nombre="Sushi Saito"
+                    ingredientes="Ingredientes frescos y de calidad."
+                    acompañamiento="Una copa de vino tinto.">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="comida">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/enchiladas.png" alt="Enchiladas La Prada">
+                <h3>Enchiladas La Prada</h3>
+                <p class="precio">Q 120.00</p>
+                <button class="btn-comprar" 
+                    nombre="Enchiladas La Prada"
+                    ingredientes="Tortillas de maíz artesanal, carne molida especial, remolacha orgánica, huevo de granja"
+                    acompañamiento="Salsa de tomate casera y aguacate en rodajas">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="comida">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/carne.png" alt="Churrasco Artesanal">
+                <h3>Churrasco con Salsas Artesanales</h3>
+                <p class="precio">Q 190.00</p>
+                <button class="btn-comprar" 
+                    nombre="Churrasco con Salsas Artesanales"
+                    ingredientes="Corte de res de primera calidad, perejil fresco, ajo, vinagre de vino"
+                    acompañamiento="Papas rústicas al horno y ensalada mixta con aderezo casero">
+                    🛒 Comprar
+                </button>
+            </div>
+
+            <!-- POSTRES -->
+            <div class="plato" data-categoria="postres">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/Tres leches.png" alt="Tres Leches Gourmet">
+                <h3>Pastel Tres Leches Gourmet</h3>
+                <p class="precio">Q 110.00</p>
+                <button class="btn-comprar" 
+                    nombre="Pastel Tres Leches Gourmet"
+                    ingredientes="Bizcocho esponjoso, leche entera, condensada y crema de leche orgánica"
+                    acompañamiento="Frutas de temporada y crema batida casera">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="postres">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/rellenitos de platano.jpg" alt="Rellenitos de Plátano">
+                <h3>Rellenitos de Plátano Premium</h3>
+                <p class="precio">Q 105.00</p>
+                <button class="btn-comprar" 
+                    nombre="Rellenitos de Plátano Premium"
+                    ingredientes="Plátano maduro orgánico, frijol negro dulce, panela artesanal"
+                    acompañamiento="Miel de abeja y crema de leche fresca">
+                    🛒 Comprar
+                </button>
+             </div>
+            <div class="plato" data-categoria="postres">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/Tarta de chocolate.jpg" alt="Tarta de chocolate">
+                <h3>Tarta de chocolate</h3>
+                <p class="precio">Q 115.00</p>
+                <button class="btn-comprar" 
+                    nombre="Tarta de chocolate"
+                    ingredientes="magdalena de chocolate rellena de mousse de vainilla y coronada con frambuesas frescas, perlas comestibles y flores comestibles."
+                    acompañamiento="El postre se presenta con arte en una cáscara de chocolate, creando una presentación visualmente llamativa y elegante.">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="postres">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Flan de Vainilla">
+                <h3>Flan de Vainilla de Tahití</h3>
+                <p class="precio">Q 115.00</p>
+                <button class="btn-comprar" 
+                    nombre="Flan de Vainilla de Tahití"
+                    ingredientes="Huevos de granja, leche entera, azúcar refinada, vainilla natural"
+                    acompañamiento="Caramelo casero y frutos rojos">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="postres">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Chancacas Tradicionales">
+                <h3>Chancacas Tradicionales</h3>
+                <p class="precio">Q 100.00</p>
+                <button class="btn-comprar" 
+                    nombre="Chancacas Tradicionales"
+                    ingredientes="Coco rallado fresco, panela de caña, canela de calidad"
+                    acompañamiento="Café de especialidad o té de hierbas">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="postres">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/helado artesanal.webp" alt="Helado Artesanal">
+                <h3>Helado Artesanal Exclusivo</h3>
+                <p class="precio">Q 110.00</p>
+                <button class="btn-comprar" 
+                    nombre="Helado Artesanal Exclusivo"
+                    ingredientes="Leche fresca, frutas naturales seleccionadas, azúcar de caña"
+                    acompañamiento="Fruta picada y miel de abeja">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="postres">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Buñuelos con Miel">
+                <h3>Buñuelos con Miel de Panela</h3>
+                <p class="precio">Q 100.00</p>
+                <button class="btn-comprar" 
+                    nombre="Buñuelos con Miel de Panela"
+                    ingredientes="Harina especial, huevos frescos, levadura natural, sal fina"
+                    acompañamiento="Miel caliente de panela artesanal">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="postres">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="index/soufflé de chocolate.webp" alt="soufflé de chocolate">
+                <h3>soufflé de chocolate</h3>
+                <p class="precio">Q 120.00</p>
+                <button class="btn-comprar" 
+                    nombre="soufflé de chocolate"
+                    ingredientes="Harina especial, huevos frescos, levadura natural, sal fina"
+                    acompañamiento="chocolate y una frambuesas frescas">
+                    🛒 Comprar
+                </button>
+            </div>
+            <div class="plato" data-categoria="postres">
+                <!-- 📸 CAMBIA ESTA FOTO -->
+                <img src="https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Tarta de Frutas">
+                <h3>Tarta de Frutas Frescas</h3>
+                <p class="precio">Q 125.00</p>
+                <button class="btn-comprar" 
+                    nombre="Tarta de Frutas Frescas"
+                    ingredientes="Masa dulce casera, crema pastelera, frutas de temporada"
+                    acompañamiento="Salsa de frambuesa y menta fresca">
+                    🛒 Comprar
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ventana Modal -->
+    <div id="modal" class="modal">
+        <div class="contenido-modal">
+            <span class="cerrar">&times;</span>
+            <h3 id="titulo-modal"></h3>
+            <p><strong>Ingredientes:</strong> <span id="ingredientes-modal"></span></p>
+            <p><strong>Acompañamiento:</strong> <span id="acompanamiento-modal"></span></p>
+            <a id="enlace-whatsapp" href="#" target="_blank" class="btn-whatsapp-modal">
+                Confirmar Pedido por WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- Comentarios -->
+    <section id="comentarios" class="seccion-comentarios">
+        <h2>Lo que dicen nuestros clientes</h2>
+        <div class="contenedor-comentarios">
+            <div class="comentario">
+                <p>"Una experiencia gastronómica única. La calidad de los platos es excepcional."</p>
+                <h4>María López</h4>
+                <span>⭐⭐⭐⭐⭐</span>
+            </div>
+            <div class="comentario">
+                <p>"Los sabores son inolvidables y la atención es de primera clase. Recomendado al 100%."</p>
+                <h4>Carlos Mendoza</h4>
+                <span>⭐⭐⭐⭐⭐</span>
+            </div>
+            <div class="comentario">
+                <p>"El ambiente es elegante y cada detalle está cuidado con mucho gusto."</p>
+                <h4>Ana García</h4>
+                <span>⭐⭐⭐⭐⭐</span>
+            </div>
+                 <div class="comentario">
+                <p>"Cada detalle,desde la presentación de los platos hasta la atención del personal, fue impecable. Un lugar donde la elegancia y el sabor se encuentran en perfecta armonía."</p>
+                <h4>Sofia Enriquez</h4>
+                <span>⭐⭐⭐⭐⭐</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="seccion-contacto">
+        <h2>Contáctanos</h2>
+        <div class="info-contacto">
+            <div class="direccion">
+                <h3>Dirección</h3>
+                <p>12 Avenida 4-56, Zona 10<br>Ciudad de Guatemala, Guatemala</p>
+            </div>
+
+            <div class="redes">
+                <h3>Síguenos</h3>
+                <a href="#" target="_blank">Facebook</a>
+                <a href="#" target="_blank">Instagram</a>
+                <a href="#" target="_blank">TikTok</a>
+            </div>
+
+            <div class="whatsapp">
+                <h3>Pedidos y Reservas</h3>
+                <a href="https://wa.me/50212345678?text=Hola!%20Quisiera%20hacer%20un%20pedido%20o%20reserva%20en%20Restaurante%20La%20Prada." target="_blank" class="btn-whatsapp">
+                    💬 Escribir al WhatsApp
+                </a>
+                <p>Disponible de 9:00 AM a 9:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2026 Restaurante La Prada. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Filtrar platos por categoría
+        const botonesCategoria = document.querySelectorAll('.btn-categoria');
+        const platos = document.querySelectorAll('.plato');
+
+        botonesCategoria.forEach(boton => {
+            boton.addEventListener('click', () => {
+                botonesCategoria.forEach(btn => btn.classList.remove('activo'));
+                boton.classList.add('activo');
+
+                const categoria = boton.dataset.categoria;
+
+                platos.forEach(plato => {
+                    if(categoria === 'todos' || plato.dataset.categoria === categoria) {
+                        plato.style.display = 'block';
+                    } else {
+                        plato.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Ventana modal al hacer clic en Comprar
+        const modal = document.getElementById('modal');
+        const btnComprar = document.querySelectorAll('.btn-comprar');
+        const cerrar = document.querySelector('.cerrar');
+        const tituloModal = document.getElementById('titulo-modal');
+        const ingredientesModal = document.getElementById('ingredientes-modal');
+        const acompanamientoModal = document.getElementById('acompanamiento-modal');
+        const enlaceWhatsapp = document.getElementById('enlace-whatsapp');
+
+        btnComprar.forEach(boton => {
+            boton.addEventListener('click', () => {
+                const nombre = boton.dataset.nombre;
+                const ingredientes = boton.dataset.ingredientes;
+                const acompanamiento = boton.dataset.acompanamiento;
+
+                tituloModal.textContent = nombre;
+                ingredientesModal.textContent = ingredientes;
+                acompanamientoModal.textContent = acompanamiento;
+
+                const mensaje = encodeURIComponent(`Hola Restaurante La Prada! Quisiera comprar: ${nombre}`);
+                enlaceWhatsapp.href = `https://wa.me/50212345678?text=${mensaje}`;
+
+                modal.style.display = 'flex';
+            });
+        });
+
+        // Cerrar modal
+        cerrar.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if(e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
